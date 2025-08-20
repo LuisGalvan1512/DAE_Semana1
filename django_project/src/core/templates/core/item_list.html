@@ -1,0 +1,57 @@
+{% extends "base.html" %} {% load static %} {% block title %}Lista de Items - {{
+block.super }}{% endblock %} {% block content %}
+<div class="items-container">
+  <h1>
+    <i class="fas fa-list"></i>
+    Mis Items
+  </h1>
+
+  <ul class="items-list">
+    {% for item in items %}
+    <li class="item-card">
+      <div class="item-name">
+        <i class="fas fa-cube"></i>
+        {{ item.name }}
+      </div>
+      <div class="item-date">
+        <i class="fas fa-calendar-alt"></i>
+        Creado el {{ item.created_at|date:"d/m/Y H:i" }}
+      </div>
+      {% if item.description %}
+      <div class="item-description">
+        <i class="fas fa-align-left"></i>
+        {{ item.description }}
+      </div>
+      {% endif %}
+    </li>
+    {% empty %}
+    <div class="empty-state">
+      <div class="empty-state-icon">
+        <i class="fas fa-inbox"></i>
+      </div>
+      <h3>No hay items disponibles</h3>
+      <p>¡Agrega tu primer item usando el panel de administración!</p>
+      <a href="/admin/" class="add-button" title="Ir al Admin">
+        <i class="fas fa-plus"></i>
+      </a>
+    </div>
+    {% endfor %}
+  </ul>
+
+  {% if items %}
+  <a href="/admin/" class="add-button" title="Agregar nuevo item">
+    <i class="fas fa-plus"></i>
+  </a>
+  {% endif %}
+</div>
+{% endblock %} {% block scripts %}
+<script>
+  // Pequeña animación para las tarjetas
+  document.addEventListener("DOMContentLoaded", function () {
+    const cards = document.querySelectorAll(".item-card");
+    cards.forEach((card, index) => {
+      card.style.animationDelay = `${index * 0.1}s`;
+    });
+  });
+</script>
+{% endblock %}
